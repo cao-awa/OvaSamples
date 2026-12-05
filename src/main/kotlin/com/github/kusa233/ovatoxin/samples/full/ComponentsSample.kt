@@ -1699,7 +1699,7 @@ object ComponentsSample {
                     combo.onSelectItem { value -> chosen.update(I18N.content("combobox.prefix.size") + value) }
                 }
                 text("combobox.text.3".translatable, height = 18.px, size = 12.0, color = MUTED, bold = true)
-                val themes = listOf("combobox.item.1", "combobox.item.2", "combobox.item.3")
+                val themes = listOf("combobox.item.1".translatable, "combobox.item.2".translatable, "combobox.item.3".translatable)
                 draw(ComboBox(themes)) { combo ->
                     layout {
                         width = 100.percent
@@ -1719,10 +1719,10 @@ object ComponentsSample {
                     }
                     combo.prompt = I18N.content("combobox.prompt.2")
                     relocalize { combo.prompt = I18N.content("combobox.prompt.2") }
-                    combo.onSelect { index -> chosen.update(I18N.content("combobox.prefix.theme") + I18N.content(themes[index])) }
+                    combo.onSelect { index -> chosen.update(I18N.content("combobox.prefix.theme") + I18N.content(themes[index].key)) }
                 }
                 text("button.label.4".translatable, height = 18.px, size = 12.0, color = MUTED, bold = true)
-                draw(ComboBox(listOf("combobox.item.4"))) { combo ->
+                draw(ComboBox(listOf("combobox.item.4".translatable))) { combo ->
                     layout {
                         width = 100.percent
                         height = 42.px
